@@ -1,0 +1,249 @@
+--[[
+
+        	  Aperture Science TCO script
+        	by Founder Cave Johnson
+
+              
+
+]]
+
+
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+	Name = "Aperture Science",
+	Icon = 0,
+	LoadingTitle = "Uniforms",
+	LoadingSubtitle = "by Founder Cave Johnson",
+	ShowText = "Script",
+	Theme = "Default",
+
+	ToggleUIKeybind = "K",
+
+	DisableRayfieldPrompts = false,
+	DisableBuildWarnings = false,
+
+	ConfigurationSaving = {
+		Enabled = true,
+		FolderName = nil,
+		FileName = "Big Hub"
+	},
+
+	Discord = {}
+		Enabled = false,
+		Invite = "noinvitelink",
+		RememberJoins = true
+	},
+
+	KeySystem = false,
+	KeySettings = {
+		Title = "Untitled",
+		Subtitle = "Key System",
+		Note = "No method of obtaining the key is provided",
+		FileName = "Key",
+		SaveKey = true,
+		GrabKeyFromSite = false,
+		Key = {"Hello"}
+	}
+})
+
+local MainTab = Window:CreateTab("Main", 0)
+local MainSection = MainTab:CreateSection("Main")
+
+local Button = MainTab:CreateButton({
+   Name = "Auto-Build",
+   Callback = function()
+		loadstring(game:HttpGet('https://raw.githubusercontent.com/w1oxn-umcs/umcs/refs/heads/main/auto-build'))()
+end,
+})
+
+local Players = game:GetService("Players")
+local TextChatService = game:GetService("TextChatService")
+
+local whitelist = {
+    "SWATKOI867",
+    "",
+    ""
+}
+
+local Toggle = MainTab:CreateToggle({
+    Name = "Welcome Message",
+    CurrentValue = false,
+    Flag = "SayMessageToggle",
+    Callback = function(Value)
+        _G.SayMessageActive = Value
+    end,
+})
+
+Players.PlayerAdded:Connect(function(player)
+    if _G.SayMessageActive then
+        local greeting
+        local isVIP = false
+        for _, name in ipairs(whitelist) do
+            if player.Name == name then
+                isVIP = true
+                break
+            end
+        end
+
+        if isVIP then
+            greeting = "Greetings, High ranking officer, " .. player.Name .. "."
+        else
+            greeting = " Hello, And welcome to Aperture Labatories, " .. player.Name .. "."
+        end
+
+        task.wait(0.2)
+        TextChatService.TextChannels.RBXGeneral:SendAsync(greeting)
+    end
+end)
+
+local Input = MainTab:CreateInput({
+   Name = "Announcement",
+   CurrentValue = "",
+   PlaceholderText = "Write announcement here",
+   RemoveTextAfterFocusLost = true,
+   Flag = "Input1",
+   Callback = function(Text)
+       local fancyIntro = "📢ANNOUNCEMENT📢: "
+       for i = 1, 3 do
+           TextChatService.TextChannels.RBXGeneral:SendAsync(fancyIntro .. Text)
+           task.wait(0.5)
+       end
+   end,
+})
+
+local FlyButton  = MainTab:CreateButton({
+   Name = "Fly",
+   Callback = function()
+		loadstring(game:HttpGet('https://raw.githubusercontent.com/w1oxn-umcs/umcs/refs/heads/main/fly'))()
+end,
+})
+
+local EnlightenmentToggle = MainTab:CreateToggle({
+    Name = "Auto-Enlightenment",
+    CurrentValue = false,
+    Flag = "enlightenment",
+    Callback = function(Value)
+        loadstring(game:HttpGet('https://raw.githubusercontent.com/w1oxn-umcs/umcs/refs/heads/main/enlightenment'))()
+    end,
+})
+
+local BkitButton  = MainTab:CreateButton({
+   Name = "Steal B-TOOLS",
+   Callback = function()
+		loadstring(game:HttpGet('https://raw.githubusercontent.com/w1oxn-umcs/umcs/refs/heads/main/btools'))()
+end,
+})
+
+local R6Toggle = MainTab:CreateToggle({
+    Name = "R6 Crash",
+    CurrentValue = false,
+    Flag = "r6",
+    Callback = function(Value)
+        if Value then
+            _G.Activo = true
+            task.spawn(function()
+                while _G.Activo do
+                    game:GetService("TextChatService").TextChannels.RBXGeneral:SendAsync(";r6 o")
+                    task.wait(0.001)
+                end
+            end)
+        else
+            _G.Activo = false
+        end
+    end,
+})
+
+local LockdownToggle = MainTab:CreateToggle({
+    Name = "Lockdown",
+    CurrentValue = false,
+    Flag = "lockdown",
+    Callback = function(Value)
+        if Value then
+            _G.Active = true
+            task.spawn(function()
+                local commands = {";freeze o", ";glitch o", ";mute o", ";jail o", ";iq 0 o", ";blind o", ";myopic o", ";clearinv o"}
+                while _G.Active do
+                    for _, cmd in ipairs(commands) do
+                        game:GetService("TextChatService").TextChannels.RBXGeneral:SendAsync(cmd)
+                        task.wait(0.001)
+                        if not _G.Active then break end
+                    end
+                end
+            end)
+        else
+            _G.Active = false
+        end
+    end,
+})
+
+local ResetToggle = MainTab:CreateToggle({
+    Name = "Reset",
+    CurrentValue = false,
+    Flag = "reset",
+    Callback = function(Value)
+        if Value then
+            _G.ResetActive = true
+            task.spawn(function()
+                while _G.ResetActive do
+                    game:GetService("TextChatService").TextChannels.RBXGeneral:SendAsync(";reset o")
+                    task.wait(0.001)
+                    if not _G.ResetActive then break end
+                end
+            end)
+        else
+            _G.ResetActive = false
+        end
+    end,
+})
+
+local ClothingTab = Window:CreateTab("Clothing", 0)
+local ClothingSection = ClothingTab:CreateSection("Aperture science Founder")
+
+local MirskomButton  = ClothingTab:CreateButton({
+   Name = "founder",
+   Callback = function()
+        local commands = {";mute me", ";r6 me", ";wear me 15726632647", ";wear me 17210851749", ";unmute me"}
+
+        for _, cmd in ipairs(commands) do
+            game:GetService("TextChatService").TextChannels.RBXGeneral:SendAsync(cmd)
+            task.wait(0.5)
+        end
+    end,
+})
+
+local CivilianSection = ClothingTab:CreateSection("Civilian")
+
+local LightBrownButton  = ClothingTab:CreateButton({
+   Name = "Aperture science male all",
+   Callback = function()
+        local commands = {";mute me", ";r6 a", ";wear a 8485763169", ";wear a 8485888279", ";unmute me"}
+
+        for _, cmd in ipairs(commands) do
+            game:GetService("TextChatService").TextChannels.RBXGeneral:SendAsync(cmd)
+            task.wait(0.5)
+        end
+    end,
+})
+
+local BrownButton  = ClothingTab:CreateButton({
+   Name = "aperture science male",
+   Callback = function()
+        local commands = {";mute me", ";r6 n", ";wear n 8485763169", ";wear n 8485888279", ";unmute me"}
+        for _, cmd in ipairs(commands) do
+            game:GetService("TextChatService").TextChannels.RBXGeneral:SendAsync(cmd)
+            task.wait(0.5)
+        end
+    end,
+})
+
+local GreenButton  = ClothingTab:CreateButton({
+   Name = "aperture science female",
+   Callback = function()
+        local commands = {";mute me", ";r6 n", ";wear n 942204384", ";wear n 8485888279", ";unmute me"}
+        for _, cmd in ipairs(commands) do
+            game:GetService("TextChatService").TextChannels.RBXGeneral:SendAsync(cmd)
+            task.wait(0.5)
+        end
+    end,
+})
